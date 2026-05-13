@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: #f43543;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            
+        }
+        .white_bg{
+            background-color: white;
+            width: 400px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+        }
+        .container{
+            background-color: #f43543;
+            box-shadow: 0 0 5px 0 #860009;
+            width: 500px;
+            height: 400px;
+            z-index: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 3px;
+            padding: 20px;
+            gap: 20px;
+        }
+        h2{
+            color: gainsboro;
+        }
+        h1{
+            color: white;
+            font-size: 20px;
+            text-align: center;
+            
+        }
+        button{
+            padding: 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 2px;
+            color: #f43543;
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="white_bg"></div>
+        <div class="container">
+            <h2>Your friend is your needs answered.</h2>
+            <h1><b></b></h1>
+            <button><b>Get Quote</b></button>
+        </div>
+    <script>
+        const url = "https://api.quotable.io/random"
+        const hbir = document.querySelector("h1");
+        const btn = document.querySelector("button");
+
+        async function random() {
+            const response = await fetch(url);
+            const data = await response.json();
+            hbir.innerHTML = `${data.content}`;
+            console.log(data)
+        }
+        btn.addEventListener("click",random);
+    </script>
+</body>
+</html>
